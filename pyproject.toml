@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "excel-snap-mcp"
+version = "0.1.0"
+description = "Headless Microsoft Excel screenshot MCP server — capture pixel-crisp tables, formula views, and charts in the background without interrupting the user."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Artem Kirienko" }
+]
+keywords = ["mcp", "excel", "screenshot", "automation", "windows", "com", "ai-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Spreadsheet",
+]
+dependencies = [
+    "mcp>=2.0.0",
+    "pywin32>=306; sys_platform == 'win32'",
+    "pymupdf>=1.24.0",
+    "pillow>=10.0.0",
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "openpyxl>=3.1.0",
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+excel-snap-mcp = "excel_snap_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/excel_snap_mcp"]
